@@ -19,12 +19,12 @@ unknown(R,C) :- cell(R,C), observe(at(R,C,land)),
     not memory(at(R,C,empty)).
 
 % Consider where the player *can* next move to
-possible_target(PR,PC) :-
-    cell(PR,PC), observe(at(PR,PC,land)),
-    observe(at(R,C,player)), adjacent(R,C,PR,PC).
-possible_target(PR,PC) :-
-    cell(PR,PC), observe(at(PR,PC,bridge)),
-    observe(at(R,C,player)), adjacent(R,C,PR,PC).
+possible_target(PR,PC) :- cell(PR,PC),
+  memory(at(PR,PC,passable)),
+  observe(at(R,C,player)), adjacent(R,C,PR,PC).
+possible_target(PR,PC) :- cell(PR,PC),
+  memory(at(PR,PC,flag)),
+  observe(at(R,C,player)), adjacent(R,C,PR,PC).
 
 % Choose among those that are on a shortest path to a
 % yet unexplored cell..
