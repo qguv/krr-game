@@ -2,6 +2,9 @@
 
 view_distance(2).
 
+% player sees themself
+visible(Look_r, Look_c) :- at(At_r, At_c, player).
+
 % right-facing entities see cells in a cone to the right
 visible(Look_r, Look_c) :- setting(row(Look_r)), setting(col(Look_c)),
   facing(right, player),
@@ -13,7 +16,6 @@ visible(Look_r, Look_c) :- setting(row(Look_r)), setting(col(Look_c)),
 
 % fog if things are in the wrong direction
 observe(fog(Look_r, Look_c)) :- setting(row(Look_r)), setting(col(Look_c)),
-    at(At_r,At_c,player), At_r != Look_r, At_c != Look_c,
     not visible(Look_r, Look_c).
 
 % Without fog, observe everything
