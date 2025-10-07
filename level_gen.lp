@@ -10,7 +10,8 @@ setting(col(1..W)) :- setting(grid_width(W)).
 % Time bound: 100 steps
 setting(time_bound(100)).
 
-facing(right, player). % TODO randomize
+% start facing left, because why not y'know?
+at(1,0,looking).
 
 % Create some islands
 1 { num_islands(4..8) } 1.
