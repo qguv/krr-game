@@ -1,11 +1,17 @@
 % Number cells for tie-breaking
 cell_no(R,C,N) :- setting(grid_width(W)), cell(R,C), N = (W*(R-1))+C.
 
+% modular implementation of original area-based sight
+visible(LookR, LookC) :- cell(LookR, LookC),
+  observe(at(AtR, AtC, player)), cell(AtR, AtC),
+  |LookR - AtR| <= 1, |LookC - AtC| <= 1.
+
 % Remember where you've seen what
 remember(at(R,C,flag)) :- observe(at(R,C,flag)).
-remember(at(R,C,empty)) :- observe(at(R,C,land)),
-    observe(at(R',C',player)), |R'-R| <= 1, |C'-C| <= 1,
-    not observe(at(R,C,flag)).
+remember(at(LookR,LookC,empty)) :- cell(LookR, LookC),
+    visible(LookR, LookC),
+    observe(at(LookR,LookC,land)),
+    not observe(at(LookR,LookC,flag)).
 remember(at(R,C,bridge)) :- observe(at(R,C,bridge)).
 remember(at(R,C,broken_bridge)) :- observe(at(R,C,broken_bridge)).
 remember(at(R,C,passable)) :- remember(at(R,C,empty)).
