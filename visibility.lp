@@ -12,12 +12,9 @@ visible(Look_r, Look_c) :-
   Diff_c <= View_n.
 
 % fog if things are in the wrong direction
-observe(fog(R1,C1)) :-
-    setting(row(R1)), setting(col(C1)),
-    at(R2,C2,player),
-    C1 != C2,
-    R1 != R2,
-    not visible(R1, C1).
+observe(fog(Look_r, Look_c)) :- setting(row(Look_r)), setting(col(Look_c)),
+    at(At_r,At_c,player), At_r != Look_r, At_c != Look_c,
+    not visible(Look_r, Look_c).
 
 % Without fog, observe everything
 observe(at(R,C,O)) :- at(R,C,O), not observe(fog(R,C)).
