@@ -1,13 +1,23 @@
-% 'Fog-of-war' is a ring of one around the player
-observe(fog(R1,C1)) :-
-    setting(row(R1)), setting(col(C1)),
-    at(R2,C2,player), |C1-C2| >= 2.
-observe(fog(R1,C1)) :-
-    setting(row(R1)), setting(col(C1)),
-    at(R2,C2,player), |R1-R2| >= 2.
+% 'Fog-of-war' is a cone in the direction that the player is facing
+
+% player sees themself
+visible(R, C) :- at(R, C, player).
+
+% cone-based sight
+visible(LookR, LookC) :- cell(LookR, LookC),
+  at(At_r, At_c, player), cell(AtR, AtC),
+  at(DR, DC, looking), direction_index(DR, DC, Direction),
+  visible_from(At_r, At_c, Direction, LookR, LookC).
+
+% fog if things are in the wrong direction, or too far away
+observe(fog(R,C)) :- cell(R,C),
+    not visible(R,C).
 
 % Without fog, observe everything
 observe(at(R,C,O)) :- at(R,C,O), not observe(fog(R,C)).
+
+% Look direction is always known
+observe(at(R,C,looking)) :- at(R,C,looking).
 
 % With fog, only observe water/land and connections
 observe(at(R,C,water)) :- at(R,C,water), observe(fog(R,C)).
