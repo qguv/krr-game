@@ -21,32 +21,16 @@ direction_index(2,1,right).
 direction_index(2,2,down).
 
 % Cone-based visibility
-#const view_distance = 2.
-visible_from(At_r, At_c, left, Look_r, Look_c) :-
-  setting(row(At_r)),
-  setting(col(At_c)),
-  setting(row(Look_r)),
-  setting(col(Look_c)),
+#const view_distance = 3.
+visible_from(At_r, At_c, left, Look_r, Look_c) :- cell(At_r, At_c), cell(Look_r, Look_c),
   |Look_r - At_r| <= At_c - Look_c,
   At_c - Look_c <= view_distance.
-visible_from(At_r, At_c, up, Look_r, Look_c) :-
-  setting(row(At_r)),
-  setting(col(At_c)),
-  setting(row(Look_r)),
-  setting(col(Look_c)),
+visible_from(At_r, At_c, up, Look_r, Look_c) :- cell(At_r, At_c), cell(Look_r, Look_c),
   |Look_c - At_c| <= At_r - Look_r,
   At_r - Look_r <= view_distance.
-visible_from(At_r, At_c, right, Look_r, Look_c) :-
-  setting(row(At_r)),
-  setting(col(At_c)),
-  setting(row(Look_r)),
-  setting(col(Look_c)),
+visible_from(At_r, At_c, right, Look_r, Look_c) :- cell(At_r, At_c), cell(Look_r, Look_c),
   |Look_r - At_r| <= Look_c - At_c,
   Look_c - At_c <= view_distance.
-visible_from(At_r, At_c, down, Look_r, Look_c) :-
-  setting(row(At_r)),
-  setting(col(At_c)),
-  setting(row(Look_r)),
-  setting(col(Look_c)),
+visible_from(At_r, At_c, down, Look_r, Look_c) :- cell(At_r, At_c), cell(Look_r, Look_c),
   |Look_c - At_c| <= Look_r - At_r,
   Look_r - At_r <= view_distance.
