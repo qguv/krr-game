@@ -22,7 +22,8 @@ unknown(R,C) :- cell(R,C), observe(at(R,C,connection)),
     not memory(at(R,C,bridge)),
     not memory(at(R,C,broken_bridge)).
 unknown(R,C) :- cell(R,C), observe(at(R,C,land)),
-    not memory(at(R,C,empty)).
+    not memory(at(R,C,empty)),
+    not memory(at(R,C,flag)).
 
 % If turning can gather information, do that!
 looking_can_help(D) :- direction(D),
@@ -37,9 +38,12 @@ do(look(right)) :-  not looking_can_help(left), not looking_can_help(up),     lo
 do(look(down))  :-  not looking_can_help(left), not looking_can_help(up), not looking_can_help(right), looking_can_help(down).
 
 % Consider where the player *can* next move to
-possible_target(PR,PC) :-
-    cell(PR,PC), memory(at(PR,PC,passable)),
-    observe(at(R,C,player)), adjacent(R,C,PR,PC).
+possible_target(PR,PC) :- cell(PR,PC),
+  memory(at(PR,PC,passable)),
+  observe(at(R,C,player)), adjacent(R,C,PR,PC).
+possible_target(PR,PC) :- cell(PR,PC),
+  memory(at(PR,PC,flag)),
+  observe(at(R,C,player)), adjacent(R,C,PR,PC).
 
 % Choose among those that are on a shortest path to a
 % yet unexplored cell..
