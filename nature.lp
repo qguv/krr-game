@@ -8,18 +8,8 @@ next(R,C,player) :- move_result(R,C).
 next(R,C,player) :- at(R,C,player), not move_result(R',C') : cell(R',C').
 
 % Effect of look(direction)
-% workaround to propagate direction of sight,
-% since the next() predicate only understands world position.
-% this is "nature memory" :)
-% facing left:  "looking" entity located at 1,1
-% facing up:    "looking" entity located at 1,2
-% facing right: "looking" entity located at 2,1
-% facing down:  "looking" entity located at 2,2
-next(1,1,looking) :- do(look(left)).
-next(1,2,looking) :- do(look(up)).
-next(2,1,looking) :- do(look(right)).
-next(2,2,looking) :- do(look(down)).
-next(R,C,looking) :- at(R,C,looking), not do(look(D)) : direction(D).
+next(DR,DC,looking) :- do(look(Direction)), direction_index(DR,DC,Direction).
+next(DR,DC,looking) :- at(DR,DC,looking), not do(look(D)) : direction(D).
 
 % The player can't run through water (without a non-broken bridge)
 :- next(R,C,player), at(R,C,water), not at(R,C,bridge).

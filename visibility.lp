@@ -1,46 +1,23 @@
 % 'Fog-of-war' is a cone in the direction that the player is facing
 
-#const view_distance = 2.
-
 % player sees themself
 visible(R, C) :- at(R, C, player).
 
-% left-facing entities see cells in a cone to the left
-visible(Look_r, Look_c) :- setting(row(Look_r)), setting(col(Look_c)),
-  at(1,1,looking),
+% cone-based sight
+visible(Look_r, Look_c) :-
+  direction_index(DR, DC, Direction),
+  at(DR, DC, looking),
   at(At_r, At_c, player),
-  |Look_r - At_r| <= At_c - Look_c,
-  At_c - Look_c <= view_distance.
+  visible_from(At_r, At_c, Direction, Look_r, Look_r).
 
-% up-facing entities see cells in a cone upwards
-visible(Look_r, Look_c) :- setting(row(Look_r)), setting(col(Look_c)),
-  at(1,2,looking),
-  at(At_r, At_c, player),
-  |Look_c - At_c| <= At_r - Look_r,
-  At_r - Look_r <= view_distance.
-
-% right-facing entities see cells in a cone to the right
-visible(Look_r, Look_c) :- setting(row(Look_r)), setting(col(Look_c)),
-  at(2,1,looking),
-  at(At_r, At_c, player),
-  |Look_r - At_r| <= Look_c - At_c,
-  Look_c - At_c <= view_distance.
-
-% down-facing entities see cells in a cone downward
-visible(Look_r, Look_c) :- setting(row(Look_r)), setting(col(Look_c)),
-  at(2,2,looking),
-  at(At_r, At_c, player),
-  |Look_c - At_c| <= Look_r - At_r,
-  Look_r - At_r <= view_distance.
-
-% fog if things are in the wrong direction
+% fog if things are in the wrong direction, or too far away
 observe(fog(R,C)) :- setting(row(R)), setting(col(C)),
     not visible(R,C).
 
 % Without fog, observe everything
 observe(at(R,C,O)) :- at(R,C,O), not observe(fog(R,C)).
 
-% look direction is always known
+% Look direction is always known
 observe(at(R,C,looking)) :- at(R,C,looking).
 
 % With fog, only observe water/land and connections
