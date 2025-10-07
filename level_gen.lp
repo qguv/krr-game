@@ -116,3 +116,4 @@ decorate(label,broken_bridge,font_2717).
 decorate(label,connection,font_2022).
 decorate(label,water,empty).
 decorate(label,land,empty).
+decorate(label,looking,empty).
