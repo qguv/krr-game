@@ -8,14 +8,14 @@ visible(R, C) :- at(R, C, player).
 % right-facing entities see cells in a cone to the right
 visible(Look_r, Look_c) :- setting(row(Look_r)), setting(col(Look_c)),
   at(At_r, At_c, player),
-  at(1,0,looking)
   |Look_r - At_r| <= Look_c - At_c,
   view_distance(View_n),
   Look_c - At_c <= View_n.
+  %at(1,0,looking),
 
 % fog if things are in the wrong direction
-observe(fog(R, C)) :- setting(row(R)), setting(col(C)),
-    not visible(R, C).
+observe(fog(R,C)) :- setting(row(R)), setting(col(C)),
+    not visible(R,C).
 
 % Without fog, observe everything
 observe(at(R,C,O)) :- at(R,C,O), not observe(fog(R,C)).

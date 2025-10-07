@@ -11,7 +11,7 @@ setting(col(1..W)) :- setting(grid_width(W)).
 setting(time_bound(100)).
 
 % start facing left, because why not y'know?
-at(1,0,looking).
+%at(1,0,looking).
 
 % Create some islands
 1 { num_islands(4..8) } 1.
