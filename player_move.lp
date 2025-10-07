@@ -22,8 +22,9 @@ looking_can_help(D) :- direction(D),
   observe(at(AtR, AtC, player)), cell(AtR, AtC),
   unknown(LookR, LookC), cell(LookR, LookC),
   visible_from(AtR, AtC, D, LookR, LookC).
+% not observe(at(DR, DC, looking)), direction_index(DR, DC, D),
 
-do(look(left))  :-      looking_can_help(left).
+do(look(left))  :-      looking_can_help(left), cell(R,C).
 do(look(up))    :-  not looking_can_help(left),     looking_can_help(up).
 do(look(right)) :-  not looking_can_help(left), not looking_can_help(up),     looking_can_help(right).
 do(look(down))  :-  not looking_can_help(left), not looking_can_help(up), not looking_can_help(right), looking_can_help(down).

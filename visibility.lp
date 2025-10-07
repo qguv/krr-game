@@ -4,18 +4,13 @@
 visible(R, C) :- at(R, C, player).
 
 % cone-based sight
-visible(Look_r, Look_c) :-
-  setting(row(At_r)),
-  setting(col(At_c)),
-  setting(row(Look_r)),
-  setting(col(Look_c)),
-  direction_index(DR, DC, Direction),
-  at(DR, DC, looking),
-  at(At_r, At_c, player),
-  visible_from(At_r, At_c, Direction, Look_r, Look_c).
+visible(LookR, LookC) :- cell(LookR, LookC),
+  at(At_r, At_c, player), cell(AtR, AtC),
+  at(DR, DC, looking), direction_index(DR, DC, Direction),
+  visible_from(At_r, At_c, Direction, LookR, LookC).
 
 % fog if things are in the wrong direction, or too far away
-observe(fog(R,C)) :- setting(row(R)), setting(col(C)),
+observe(fog(R,C)) :- cell(R,C),
     not visible(R,C).
 
 % Without fog, observe everything
