@@ -15,6 +15,7 @@ unknown(R,C) :- cell(R,C), observe(at(R,C,connection)),
     not memory(at(R,C,bridge)),
     not memory(at(R,C,broken_bridge)).
 unknown(R,C) :- cell(R,C), observe(at(R,C,land)),
+    not memory(at(R,C,flag)),
     not memory(at(R,C,empty)).
 
 % Consider where the player *can* next move to
