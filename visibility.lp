@@ -1,37 +1,32 @@
 % 'Fog-of-war' is a cone in the direction that the player is facing
 
-% left-facing entities see cells to the left
-cell_in_look_direction(Look_r, Look_c, Entity) :-
-  setting(row(Look_r)), setting(col(Look_c)),
-  at(At_r, At_c, Entity),
-  facing(left, Entity),
-  Look_c < At_c.
-
-% right-facing entities see cells to the right
+% right-facing entities see cells under the x=y line
 cell_in_look_direction(Look_r, Look_c, Entity) :-
   setting(row(Look_r)), setting(col(Look_c)),
   at(At_r, At_c, Entity),
   facing(right, Entity),
-  At_c < Look_c.
+  Diff_r = |Look_r - At_r|,
+  Diff_c = Look_c - At_c,
+  Diff_r <= Diff_c.
 
-% upward-facing entities see cells above
+% upward-facing entities see cells whose rows are lower
 cell_in_look_direction(Look_r, Look_c, Entity) :-
   setting(row(Look_r)), setting(col(Look_c)),
   at(At_r, At_c, Entity),
   facing(up, Entity),
   Look_r < At_r.
 
-% downward-facing entities see cells below
+% downward-facing entities see cells whose rows are higher
 cell_in_look_direction(Look_r, Look_c, Entity) :-
   setting(row(Look_r)), setting(col(Look_c)),
   at(At_r, At_c, Entity),
-  facing(up, Entity),
+  facing(down, Entity),
   At_r < Look_r.
 
-% fog if things are too far away
-observe(fog(R1,C1)) :-
-    setting(row(R1)), setting(col(C1)),
-    at(R2,C2,player), facing(Direction, player),
+% fog for everything that's too far away
+observe(fog(Look_r,Look_c)) :-
+    setting(row(Look_r)), setting(col(Look_c)),
+    at(At_r,At_c,player), facing(Direction, player),
     |R1 - R2| + |C1 - C2| > 2.
 
 % fog if things are in the wrong direction
@@ -40,7 +35,7 @@ observe(fog(R1,C1)) :-
     at(R2,C2,player), facing(Direction, player),
     C1 != C2,
     R1 != R2,
-    not cell_in_look_direction(R1, C1).
+    not cell_in_look_direction(R1, C1, player).
 
 % Without fog, observe everything
 observe(at(R,C,O)) :- at(R,C,O), not observe(fog(R,C)).
