@@ -1,10 +1,11 @@
 % Number cells for tie-breaking
 cell_no(R,C,N) :- setting(grid_width(W)), cell(R,C), N = (W*(R-1))+C.
 
-% modular implementation of original area-based sight
+% cone-based sight
 visible(LookR, LookC) :- cell(LookR, LookC),
-  observe(at(AtR, AtC, player)), cell(AtR, AtC),
-  |LookR - AtR| <= 1, |LookC - AtC| <= 1.
+  observe(at(At_r, At_c, player)), cell(AtR, AtC),
+  observe(at(DR, DC, looking)), direction_index(DR, DC, Direction),
+  visible_from(At_r, At_c, Direction, LookR, LookC).
 
 % Remember where you've seen what
 remember(at(R,C,flag)) :- observe(at(R,C,flag)).
@@ -23,6 +24,18 @@ unknown(R,C) :- cell(R,C), observe(at(R,C,connection)),
 unknown(R,C) :- cell(R,C), observe(at(R,C,land)),
     not memory(at(R,C,flag)),
     not memory(at(R,C,empty)).
+
+% If turning can gather information, do that!
+looking_can_help(D) :- direction(D),
+  not path_to_flag_known,
+  observe(at(AtR, AtC, player)), cell(AtR, AtC),
+  unknown(LookR, LookC), cell(LookR, LookC),
+  visible_from(AtR, AtC, D, LookR, LookC).
+
+do(look(left))  :-      looking_can_help(left).
+do(look(up))    :-  not looking_can_help(left),     looking_can_help(up).
+do(look(right)) :-  not looking_can_help(left), not looking_can_help(up),     looking_can_help(right).
+do(look(down))  :-  not looking_can_help(left), not looking_can_help(up), not looking_can_help(right), looking_can_help(down).
 
 % Consider where the player *can* next move to
 possible_target(PR,PC) :- cell(PR,PC),
@@ -63,8 +76,7 @@ target(R,C) :- select_possible_target(R,C),
     not select_possible_target(R',C') : cell(R',C'), (R',C') < (R,C).
 
 % .. and move towards it
-do(move(down)) :- observe(at(R,C,player)), target(R+1,C).
-do(move(up)) :- observe(at(R,C,player)), target(R-1,C).
-do(move(left)) :- observe(at(R,C,player)), target(R,C-1).
-do(move(right)) :- observe(at(R,C,player)), target(R,C+1).
-
+do(move(down))  :- observe(at(R,C,player)), target(R+1,C), not do(look(D)) : direction(D).
+do(move(up))    :- observe(at(R,C,player)), target(R-1,C), not do(look(D)) : direction(D).
+do(move(left))  :- observe(at(R,C,player)), target(R,C-1), not do(look(D)) : direction(D).
+do(move(right)) :- observe(at(R,C,player)), target(R,C+1), not do(look(D)) : direction(D).
