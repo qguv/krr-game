@@ -11,14 +11,14 @@ next(R,C,player) :- at(R,C,player), not move_result(R',C') : cell(R',C').
 % workaround to propagate direction of sight,
 % since the next() predicate only understands world position.
 % this is "nature memory" :)
-% facing left:  "looking" entity located at 0,0
-% facing up:    "looking" entity located at 0,1
-% facing right: "looking" entity located at 1,0
-% facing down:  "looking" entity located at 1,1
-next(0,0,looking) :- do(look(left)).
-next(0,1,looking) :- do(look(up)).
-next(1,0,looking) :- do(look(right)).
-next(1,1,looking) :- do(look(down)).
+% facing left:  "looking" entity located at 1,1
+% facing up:    "looking" entity located at 1,2
+% facing right: "looking" entity located at 2,1
+% facing down:  "looking" entity located at 2,2
+next(1,1,looking) :- do(look(left)).
+next(1,2,looking) :- do(look(up)).
+next(2,1,looking) :- do(look(right)).
+next(2,2,looking) :- do(look(down)).
 next(R,C,looking) :- at(R,C,looking), not do(look(D)) : direction(D).
 
 % The player can't run through water (without a non-broken bridge)

@@ -10,8 +10,8 @@ setting(col(1..W)) :- setting(grid_width(W)).
 % Time bound: 100 steps
 setting(time_bound(100)).
 
-% start facing left, because why not y'know?
-%at(1,0,looking).
+% Start looking in an arbitrary direction
+1 { at(1..2,1..2,looking) } 1.
 
 % Create some islands
 1 { num_islands(4..8) } 1.
@@ -96,6 +96,7 @@ reachable(I1,I3,D) :-
 
 % Randomize level generation
 #heuristic at(RANDINT(1,8),RANDINT(1,12),player). [10,true]
+#heuristic at(RANDINT(1,2),RANDINT(1,2),looking). [10,true]
 #heuristic at(RANDINT(1,8),RANDINT(1,12),flag). [10,true]
 #heuristic at(RANDINT(1,8),RANDINT(1,12),water). [10,true]
 #heuristic at(RANDINT(1,8),RANDINT(1,12),water). [10,true]

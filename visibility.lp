@@ -1,17 +1,37 @@
 % 'Fog-of-war' is a cone in the direction that the player is facing
 
-view_distance(2).
+#const view_distance = 2.
 
 % player sees themself
 visible(R, C) :- at(R, C, player).
 
+% left-facing entities see cells in a cone to the left
+visible(Look_r, Look_c) :- setting(row(Look_r)), setting(col(Look_c)),
+  at(1,1,looking),
+  at(At_r, At_c, player),
+  |Look_r - At_r| <= At_c - Look_c,
+  At_c - Look_c <= view_distance.
+
+% up-facing entities see cells in a cone upwards
+visible(Look_r, Look_c) :- setting(row(Look_r)), setting(col(Look_c)),
+  at(1,2,looking),
+  at(At_r, At_c, player),
+  |Look_c - At_c| <= At_r - Look_r,
+  At_r - Look_r <= view_distance.
+
 % right-facing entities see cells in a cone to the right
 visible(Look_r, Look_c) :- setting(row(Look_r)), setting(col(Look_c)),
+  at(2,1,looking),
   at(At_r, At_c, player),
   |Look_r - At_r| <= Look_c - At_c,
-  view_distance(View_n),
-  Look_c - At_c <= View_n.
-  %at(1,0,looking),
+  Look_c - At_c <= view_distance.
+
+% down-facing entities see cells in a cone downward
+visible(Look_r, Look_c) :- setting(row(Look_r)), setting(col(Look_c)),
+  at(2,2,looking),
+  at(At_r, At_c, player),
+  |Look_c - At_c| <= Look_r - At_r,
+  Look_r - At_r <= view_distance.
 
 % fog if things are in the wrong direction
 observe(fog(R,C)) :- setting(row(R)), setting(col(C)),
