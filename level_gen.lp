@@ -10,6 +10,9 @@ setting(col(1..W)) :- setting(grid_width(W)).
 % Time bound: 100 steps
 setting(time_bound(100)).
 
+% Start looking in an arbitrary direction
+1 { at(1..2,1..2,looking) } 1.
+
 % Create some islands
 1 { num_islands(4..8) } 1.
 island(1..N) :- num_islands(N).
@@ -93,6 +96,7 @@ reachable(I1,I3,D) :-
 
 % Randomize level generation
 #heuristic at(RANDINT(1,8),RANDINT(1,12),player). [10,true]
+#heuristic at(RANDINT(1,2),RANDINT(1,2),looking). [10,true]
 #heuristic at(RANDINT(1,8),RANDINT(1,12),flag). [10,true]
 #heuristic at(RANDINT(1,8),RANDINT(1,12),water). [10,true]
 #heuristic at(RANDINT(1,8),RANDINT(1,12),water). [10,true]
@@ -112,3 +116,4 @@ decorate(label,broken_bridge,font_2717).
 decorate(label,connection,font_2022).
 decorate(label,water,empty).
 decorate(label,land,empty).
+decorate(label,looking,empty).
