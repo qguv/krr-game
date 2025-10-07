@@ -1,11 +1,18 @@
 % Number cells for tie-breaking
 cell_no(R,C,N) :- setting(grid_width(W)), cell(R,C), N = (W*(R-1))+C.
 
+% cone-based sight
+visible(LookR, LookC) :- cell(LookR, LookC),
+  observe(at(At_r, At_c, player)), cell(AtR, AtC),
+  observe(at(DR, DC, looking)), direction_index(DR, DC, Direction),
+  visible_from(At_r, At_c, Direction, LookR, LookC).
+
 % Remember where you've seen what
 remember(at(R,C,flag)) :- observe(at(R,C,flag)).
-remember(at(R,C,empty)) :- observe(at(R,C,land)),
-    observe(at(R',C',player)), |R'-R| <= 1, |C'-C| <= 1,
-    not observe(at(R,C,flag)).
+remember(at(LookR,LookC,empty)) :- cell(LookR, LookC),
+    visible(LookR, LookC),
+    observe(at(LookR,LookC,land)),
+    not observe(at(LookR,LookC,flag)).
 remember(at(R,C,bridge)) :- observe(at(R,C,bridge)).
 remember(at(R,C,broken_bridge)) :- observe(at(R,C,broken_bridge)).
 remember(at(R,C,passable)) :- remember(at(R,C,empty)).
@@ -16,6 +23,12 @@ unknown(R,C) :- cell(R,C), observe(at(R,C,connection)),
     not memory(at(R,C,broken_bridge)).
 unknown(R,C) :- cell(R,C), observe(at(R,C,land)),
     not memory(at(R,C,empty)).
+
+unknown_visible(LookR,LookC) :- cell(LookR, LookC),
+  unknown(LookR, LookC),
+  observe(at(AtR, AtC, player)), cell(AtR, AtC),
+  observe(at(DR, DC, looking)), direction_index(DR, DC, D),
+  visible_from(AtR, AtC, D, LookR, LookC).
 
 % If turning can gather information, do that!
 looking_can_help(D) :- direction(D),
