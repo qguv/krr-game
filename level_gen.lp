@@ -117,3 +117,4 @@ decorate(label,connection,font_2022).
 decorate(label,water,empty).
 decorate(label,land,empty).
 decorate(label,looking,empty).
+decorate(label,flashlight,font_f0eb).

@@ -32,10 +32,16 @@ looking_can_help(D) :- direction(D),
   unknown(LookR, LookC), cell(LookR, LookC),
   visible_from(AtR, AtC, D, LookR, LookC).
 
-do(look(left))  :-      looking_can_help(left).
-do(look(up))    :-  not looking_can_help(left),     looking_can_help(up).
-do(look(right)) :-  not looking_can_help(left), not looking_can_help(up),     looking_can_help(right).
-do(look(down))  :-  not looking_can_help(left), not looking_can_help(up), not looking_can_help(right), looking_can_help(down).
+flashlight_is_on :- observe(at(R,C,flashlight)), cell(R,C)
+
+do(turn_on_flashlight) :- not flashlight_is_on, looking_can_help(D), direction(D).
+
+do(look(left))  :-      looking_can_help(left), flashlight_is_on.
+do(look(up))    :-  not looking_can_help(left),     looking_can_help(up), flashlight_is_on.
+do(look(right)) :-  not looking_can_help(left), not looking_can_help(up),     looking_can_help(right), flashlight_is_on.
+do(look(down))  :-  not looking_can_help(left), not looking_can_help(up), not looking_can_help(right), looking_can_help(down), flashlight_is_on.
+
+do(turn_off_flashlight) :- flashlight_is_on, not looking_can_help(D) : direction(D).
 
 % Consider where the player *can* next move to
 possible_target(PR,PC) :- cell(PR,PC),
@@ -76,7 +82,7 @@ target(R,C) :- select_possible_target(R,C),
     not select_possible_target(R',C') : cell(R',C'), (R',C') < (R,C).
 
 % .. and move towards it
-do(move(down))  :- observe(at(R,C,player)), target(R+1,C), not do(look(D)) : direction(D).
-do(move(up))    :- observe(at(R,C,player)), target(R-1,C), not do(look(D)) : direction(D).
-do(move(left))  :- observe(at(R,C,player)), target(R,C-1), not do(look(D)) : direction(D).
-do(move(right)) :- observe(at(R,C,player)), target(R,C+1), not do(look(D)) : direction(D).
+do(move(down))  :- observe(at(R,C,player)), target(R+1,C), not flashlight_is_on, not do(turn_on_flashlight), not do(look(D)) : direction(D).
+do(move(up))    :- observe(at(R,C,player)), target(R-1,C), not flashlight_is_on, not do(turn_on_flashlight), not do(look(D)) : direction(D).
+do(move(left))  :- observe(at(R,C,player)), target(R,C-1), not flashlight_is_on, not do(turn_on_flashlight), not do(look(D)) : direction(D).
+do(move(right)) :- observe(at(R,C,player)), target(R,C+1), not flashlight_is_on, not do(turn_on_flashlight), not do(look(D)) : direction(D).

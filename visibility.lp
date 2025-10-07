@@ -3,10 +3,14 @@
 % player sees themself
 visible(R, C) :- at(R, C, player).
 
+flashlight_is_on :- cell(R,C),
+  at(R,C,flashlight).
+
 % cone-based sight
 visible(LookR, LookC) :- cell(LookR, LookC),
   at(At_r, At_c, player), cell(AtR, AtC),
   at(DR, DC, looking), direction_index(DR, DC, Direction),
+  flashlight_is_on,
   visible_from(At_r, At_c, Direction, LookR, LookC).
 
 % fog if things are in the wrong direction, or too far away
@@ -18,6 +22,9 @@ observe(at(R,C,O)) :- at(R,C,O), not observe(fog(R,C)).
 
 % Look direction is always known
 observe(at(R,C,looking)) :- at(R,C,looking).
+
+% Flashlight status is always known
+observe(at(0,0,flashlight_on)) :- at(0,0,flashlight_on)
 
 % With fog, only observe water/land and connections
 observe(at(R,C,water)) :- at(R,C,water), observe(fog(R,C)).
