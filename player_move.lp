@@ -18,17 +18,17 @@ unknown(R,C) :- cell(R,C), observe(at(R,C,land)),
     not memory(at(R,C,empty)).
 
 % If turning can gather information, do that!
-turning_can_help(D) :- direction(D),
+looking_can_help(D) :- direction(D),
   cell(LookR, LookC),
   cell(FromR, FromC),
   observe(at(FromR, FromC, player)),
   unknown(LookR, LookC),
   visible_from(FromR, FromC, D, LookR, LookC).
 
-do(turn(left)) :- turning_can_help(left).
-do(turn(up)) :- not turning_can_help(left), turning_can_help(up).
-do(turn(right)) :- not turning_can_help(left), not turning_can_help(up), turning_can_help(right).
-do(turn(down)) :- not turning_can_help(left), not turning_can_help(up), not turning_can_help(right), turning_can_help(down).
+do(look(left))  :-      looking_can_help(left).
+do(look(up))    :-  not looking_can_help(left),     looking_can_help(up).
+do(look(right)) :-  not looking_can_help(left), not looking_can_help(up),     looking_can_help(right).
+do(look(down))  :-  not looking_can_help(left), not looking_can_help(up), not looking_can_help(right), looking_can_help(down).
 
 % Consider where the player *can* next move to
 possible_target(PR,PC) :-
@@ -69,8 +69,8 @@ target(R,C) :- select_possible_target(R,C),
     not select_possible_target(R',C') : cell(R',C'), (R',C') < (R,C).
 
 % .. and move towards it
-do(move(down)) :- observe(at(R,C,player)), target(R+1,C), not do(turn(D)) : direction(D).
-do(move(up)) :- observe(at(R,C,player)), target(R-1,C), not do(turn(D)) : direction(D).
-do(move(left)) :- observe(at(R,C,player)), target(R,C-1), not do(turn(D)) : direction(D).
-do(move(right)) :- observe(at(R,C,player)), target(R,C+1), not do(turn(D)) : direction(D).
+do(move(down)) :- observe(at(R,C,player)), target(R+1,C),   not do(look(D)) : direction(D).
+do(move(up)) :- observe(at(R,C,player)), target(R-1,C),     not do(look(D)) : direction(D).
+do(move(left)) :- observe(at(R,C,player)), target(R,C-1),   not do(look(D)) : direction(D).
+do(move(right)) :- observe(at(R,C,player)), target(R,C+1),  not do(look(D)) : direction(D).
 
