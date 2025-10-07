@@ -27,6 +27,7 @@ unknown(R,C) :- cell(R,C), observe(at(R,C,land)),
 
 % If turning can gather information, do that!
 looking_can_help(D) :- direction(D),
+  not path_to_flag_known,
   observe(at(AtR, AtC, player)), cell(AtR, AtC),
   unknown(LookR, LookC), cell(LookR, LookC),
   visible_from(AtR, AtC, D, LookR, LookC).
