@@ -38,10 +38,7 @@ do(look(down))  :-  not looking_can_help(left), not looking_can_help(up), not lo
 
 % Consider where the player *can* next move to
 possible_target(PR,PC) :-
-    cell(PR,PC), observe(at(PR,PC,land)),
-    observe(at(R,C,player)), adjacent(R,C,PR,PC).
-possible_target(PR,PC) :-
-    cell(PR,PC), observe(at(PR,PC,bridge)),
+    cell(PR,PC), memory(at(PR,PC,passable)),
     observe(at(R,C,player)), adjacent(R,C,PR,PC).
 
 % Choose among those that are on a shortest path to a
