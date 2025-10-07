@@ -7,8 +7,6 @@ move_result(R2,C2) :- do(move(D)), direction(D),
 next(R,C,player) :- move_result(R,C).
 next(R,C,player) :- at(R,C,player), not move_result(R',C') : cell(R',C').
 
-% Effect of look(up;down;left;right): the player rotates to face that direction
-
 % The player can't run through water (without a non-broken bridge)
 :- next(R,C,player), at(R,C,water), not at(R,C,bridge).
 

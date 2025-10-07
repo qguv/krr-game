@@ -3,13 +3,13 @@
 view_distance(2).
 
 % right-facing entities see cells in a cone to the right
-visible(Look_r, Look_c) :-
-  setting(row(Look_r)), setting(col(Look_c)),
-  at(At_r, At_c, player),
+visible(Look_r, Look_c) :- setting(row(Look_r)), setting(col(Look_c)),
   facing(right, player),
+  at(At_r, At_c, player),
   |Look_r - At_r| <= Look_c - At_c,
+
   view_distance(View_n),
-  Diff_c <= View_n.
+  Look_c - At_c <= View_n.
 
 % fog if things are in the wrong direction
 observe(fog(Look_r, Look_c)) :- setting(row(Look_r)), setting(col(Look_c)),

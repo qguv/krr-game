@@ -70,7 +70,6 @@ link(I1,I2) :- link(I2,I1).
 % The player is randomly placed
 1 { at(R,C,player) : cell(R,C), at(R,C,land) } 1.
 player_on_island(I) :- at(R,C,player), on_island(R,C,I), island(I).
-facing(right, player). % TODO randomize
 % The flag is randomly placed
 1 { at(R,C,flag) : cell(R,C), at(R,C,land) } 1.
 flag_on_island(I) :- at(R,C,flag), on_island(R,C,I), island(I).
