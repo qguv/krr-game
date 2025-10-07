@@ -24,12 +24,6 @@ unknown(R,C) :- cell(R,C), observe(at(R,C,connection)),
 unknown(R,C) :- cell(R,C), observe(at(R,C,land)),
     not memory(at(R,C,empty)).
 
-unknown_visible(LookR,LookC) :- cell(LookR, LookC),
-  unknown(LookR, LookC),
-  observe(at(AtR, AtC, player)), cell(AtR, AtC),
-  observe(at(DR, DC, looking)), direction_index(DR, DC, D),
-  visible_from(AtR, AtC, D, LookR, LookC).
-
 % If turning can gather information, do that!
 looking_can_help(D) :- direction(D),
   observe(at(AtR, AtC, player)), cell(AtR, AtC),
@@ -37,7 +31,7 @@ looking_can_help(D) :- direction(D),
   visible_from(AtR, AtC, D, LookR, LookC).
 % not observe(at(DR, DC, looking)), direction_index(DR, DC, D),
 
-do(look(left))  :-      looking_can_help(left), cell(R,C).
+do(look(left))  :-      looking_can_help(left).
 do(look(up))    :-  not looking_can_help(left),     looking_can_help(up).
 do(look(right)) :-  not looking_can_help(left), not looking_can_help(up),     looking_can_help(right).
 do(look(down))  :-  not looking_can_help(left), not looking_can_help(up), not looking_can_help(right), looking_can_help(down).
